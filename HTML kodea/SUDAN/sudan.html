@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="eu">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GJHren AZTARNA GLOBALA - Sudango Hezkuntza Jokoa</title>
+
+  <style>
+    /* === ESTILO GENERAL === */
+    body {
+      background-color: #31138b;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: aliceblue;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 60px;
+      margin-top: -50px;
+      margin-bottom: 60px;
+      color: aliceblue;
+    }
+
+    /* === IMAGEN PRINCIPAL === */
+    .main-image {
+      width: 300px; /* puedes ajustar el tamaño */
+      max-width: 80%;
+      border-radius: 20px;
+      margin-bottom: 40px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    }
+
+    /* === BOTÓN PRINCIPAL === */
+    .button {
+      background-color: rgb(0, 13, 255);
+      color: aliceblue;
+      border: none;
+      padding: 20px 60px;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 25px;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .button:hover {
+      background-color: rgb(0, 166, 255);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Sudango Hezkuntza Sistema</h1>
+
+  
+  <img src="sudan.jpg" alt="Sudango Hezkuntza Sistema" class="main-image">
+
+  <button class="button" onclick="startGame()">HASI</button>
+
+  <script>
+    function startGame() {
+      window.location.href = "sudan1.html"; // redirige a la página de preguntas
+    }
+  </script>
+
+</body>
+
+</html>

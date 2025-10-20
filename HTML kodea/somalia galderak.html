@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elkartasunaren Abentura</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #48a9fe, #90e0fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.25);
+    padding: 40px;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    animation: fadeIn 1s ease;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  h1 {
+    font-size: 1.9rem;
+    color: #333;
+  }
+
+  .hud {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    background: rgba(255,255,255,0.9);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+  }
+
+  .progress-bar {
+    height: 10px;
+    background: #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #007bff, #00e5ff);
+    transition: width 0.4s ease;
+  }
+
+  .option {
+    background: #f3f3f3;
+    border-radius: 12px;
+    margin: 12px 0;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+  }
+
+  .option:hover {
+    background: #e7f3ff;
+    transform: scale(1.03);
+  }
+
+  .option.selected {
+    border-color: #2196f3;
+    background: #d6ecff;
+  }
+
+  .explanation {
+    margin-top: 10px;
+    color: #444;
+    font-size: 0.95rem;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+  }
+
+  button {
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  #nextBtn {
+    background: #4caf50;
+    color: white;
+  }
+
+  #mapBtn {
+    background: #2196f3;
+    color: white;
+  }
+
+  #startBtn {
+    background: #ffb703;
+    color: white;
+    padding: 14px 30px;
+    font-size: 1.2rem;
+  }
+
+  #startBtn:hover {
+    background: #ffa600;
+  }
+
+  .flag {
+    width: 180px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+
+  .confetti {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  @keyframes fall {
+    from { transform: translateY(-10px) rotate(0deg); }
+    to { transform: translateY(100vh) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="hud" id="hud" style="display:none;">✨ Fichak: <span id="score">0</span></div>
+
+<div class="container" id="container">
+  <!-- Pantalla de inicio -->
+  <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Flag_of_Somalia.svg" alt="Somaliako bandera" class="flag">
+  <h1>Ongi etorri Elkartasunaren Abenturara 🌍</h1>
+  <p>Somaliako komunitate batean zaude. Egoera zailei aurre egin beharko diezu elkartasunez eta errespetuz.</p>
+  <button id="startBtn" onclick="startGame()">Hasi jolasa ▶️</button>
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<script>
+const questions = [
+  {
+    text: "LEHORTEA: Eskualdea urik gabe geratu da. Zer egingo zenuke?",
+    options: [
+      {text: "💧 Nire ur guztia neuretzat gordeko dut", points: -2, explanation: "Ez da jarrera solidarioa. Guztion ongizatea garrantzitsua da."},
+      {text: "🚰 Besteekin ura partekatuko dut", points: 3, explanation: "Oso ondo! Elkarbanatzeak komunitatea indartzen du."},
+      {text: "💦 Ura salduko dut prezio altuan", points: -3, explanation: "Zoritxarrez, honek egoera okertu egiten du."}
+    ]
+  },
+  {
+    text: "JANARI ESKASIA: Janari gutxi dago herrian. Zer egiten duzu?",
+    options: [
+      {text: "🍚 Guztientzako otordu solidarioa prestatzen dut", points: 3, explanation: "Bikain! Guztiok lagunduta hobeto pasatuko dugu egoera."},
+      {text: "🥄 Janaria gordetzen dut niretzat", points: -2, explanation: "Ez da jokabide solidarioa, komunitateak sufrituko du."},
+      {text: "🍞 Janaria salduko dut", points: -3, explanation: "Ez da zuzena baliabideak negozio bihurtzea krisialdian."}
+    ]
+  },
+  {
+    text: "GAIXOTASUNA: Zure auzokoak gaixorik daude. Zer egingo duzu?",
+    options: [
+      {text: "🏥 Laguntza medikoa bilatzen laguntzen diet", points: 3, explanation: "Oso jarrera arduratsua eta solidarioa."},
+      {text: "😷 Urrundu egiten naiz eta ez dut ezer egiten", points: -2, explanation: "Horrela laguntzarik ez da ematen behar denean."},
+      {text: "💬 Bestei esaten diet ez hurbiltzeko", points: -1, explanation: "Zabalkundea saihesten duzu, baina ez duzu laguntzen zuzenean."}
+    ]
+  }
+];
+
+let current = 0;
+let score = 0;
+const scoreEl = document.getElementById("score");
+const container = document.getElementById("container");
+const hud = document.getElementById("hud");
+const confetti = document.getElementById("confetti");
+
+function startGame() {
+  hud.style.display = "block";
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[current];
+  container.innerHTML = `
+    <div class="progress-bar"><div class="progress" id="progress" style="width:${(current / questions.length) * 100}%"></div></div>
+    <h1>${q.text}</h1>
+    <div id="options"></div>
+    <p class="explanation" id="explanation"></p>
+    <div class="buttons">
+      <button id="mapBtn" onclick="goMap()">Itzuli mapara</button>
+      <button id="nextBtn" onclick="nextQuestion()">Hurrengoa ➡️</button>
+    </div>
+  `;
+  const optionsEl = document.getElementById("options");
+  q.options.forEach((opt, i) => {
+    const div = document.createElement("div");
+    div.className = "option";
+    div.textContent = opt.text;
+    div.onclick = () => selectOption(i);
+    optionsEl.appendChild(div);
+  });
+}
+
+function selectOption(i) {
+  const q = questions[current];
+  const opts = document.querySelectorAll(".option");
+  opts.forEach(o => o.classList.remove("selected"));
+  opts[i].classList.add("selected");
+  score += q.options[i].points;
+  scoreEl.textContent = score;
+  document.getElementById("explanation").textContent = q.options[i].explanation;
+}
+
+function nextQuestion() {
+  if (current < questions.length - 1) {
+    current++;
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  let message = "";
+  let tips = "";
+  if (score >= 7) {
+    message = "🌟 Bikain! Oso pertsona solidarioa zara.";
+    tips = `
+      <ul style="text-align:left">
+        <li>💧 Uraren erabilera arduratsua mantendu.</li>
+        <li>🤝 Besteekin elkarlanean jarraitu.</li>
+        <li>🕊️ Besteak inspiratu zure ekintzekin.</li>
+      </ul>`;
+    startConfetti();
+  } else if (score >= 2) {
+    message = "🙂 Ongi! Baina oraindik gehiago egin dezakezu.";
+    tips = `
+      <ul style="text-align:left">
+        <li>💡 Hausnartu zure erabakien ondorioei buruz.</li>
+        <li>💬 Parte hartu komunitate ekintzetan.</li>
+        <li>🌱 Lagundu inguruan daudenei.</li>
+      </ul>`;
+  } else {
+    message = "😔 Oraingoan ez duzu asko lagundu, baina beti dago aukera hobetzeko!";
+    tips = `
+      <ul style="text-align:left">
+        <li>❤️ Ikasi besteengandik eta saiatu berriro.</li>
+        <li>🚰 Gogoratu: elkartasuna guztion indarra da.</li>
+        <li>🙌 Probatu berriro eta ikusi nola hobetu dezakezun.</li>
+      </ul>`;
+  }
+
+  container.innerHTML = `
+    <h1>${message}</h1>
+    <p>Zure puntuazioa: <strong>${score}</strong> / 9</p>
+    <h3>Tip lagungarriak:</h3>
+    ${tips}
+    <div class="buttons">
+      <button id="mapBtn" onclick="goMap()">Itzuli mapara</button>
+      <button id="retryBtn" onclick="retry()">Berriro saiatu 🔁</button>
+    </div>
+  `;
+}
+
+function retry() {
+  score = 0;
+  current = 0;
+  scoreEl.textContent = score;
+  confetti.innerHTML = "";
+  showQuestion();
+}
+
+function goMap() {
+  window.location.href = "pagina3.html";
+}
+
+function startConfetti() {
+  for (let i = 0; i < 100; i++) {
+    const piece = document.createElement("div");
+    piece.style.position = "absolute";
+    piece.style.width = "10px";
+    piece.style.height = "10px";
+    piece.style.background = `hsl(${Math.random()*360},100%,50%)`;
+    piece.style.left = `${Math.random()*100}%`;
+    piece.style.animation = `fall ${2+Math.random()*3}s linear infinite`;
+    confetti.appendChild(piece);
+    setTimeout(()=>piece.remove(),4000);
+  }
+}
+</script>
+</body>
+</html>

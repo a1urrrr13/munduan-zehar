@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Palestina - Galdera 1</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #566ca1;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    
+    .main {
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      flex-direction: column;
+      align-items: center; 
+      padding-top: 40px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      max-width: 800px;
+      margin-top: 40px;       
+      margin-bottom: 100px;   
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    
+    .buttons {
+      display: flex;
+      justify-content: center; 
+      align-items: center;
+      gap: 60px;              
+      margin: 0 auto 40px;     
+      
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 15px;
+      padding: 20px 50px;
+      font-size: 2rem;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: all 0.2s ease-in-out;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    .gehiago-button {
+      background-color: #2ecc71;
+    }
+
+    .gutxiago-button {
+      background-color: #e74c3c;
+    }
+
+     .score-box {
+      background-color: #dcdcdc;
+      color: black;
+      padding: 15px 30px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    
+    .bottom-buttons {
+      position: absolute;
+      bottom: 50px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 80px;
+      pointer-events: none; 
+    }
+
+    .bottom-buttons > * { pointer-events: auto; } 
+
+    .return-button {
+      background-color: #27ae60;
+      font-size: 1.8rem;
+      padding: 25px 60px;
+      border-radius: 30px;
+    }
+
+    .hurrengoa-button {
+      background-color: #00bcd4;
+      border-radius: 50%;
+      width: 160px;
+      height: 160px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mensaje {
+      display: none;
+      font-size: 2rem;
+      margin-top: 20px;
+      font-weight: bold;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+    }
+
+    #zuzena-mezua { color: #00ff6a; }
+    #okerra-mezua { color: #ff4444; }
+
+   
+    @media (max-width: 520px) {
+      h1 { font-size: 1.6rem; margin-bottom: 60px; }
+      .buttons button { padding: 14px 30px; font-size: 1.2rem; }
+      .return-button { padding: 18px 36px; font-size: 1rem; }
+      .hurrengoa-button { width: 110px; height: 110px; font-size: 0.95rem; }
+      .bottom-buttons { padding: 0 30px; bottom: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="main">
+    <h1>Biztanleriaren %40ak ez du osasun asegururik</h1>
+
+    <div class="buttons">
+      <button class="gehiago-button" onclick="mostrarTexto('zuzena-mezua')">GEHIAGO</button>
+      <button class="gutxiago-button" onclick="mostrarTexto('okerra-mezua')">GUTXIAGO</button>
+    </div>
+
+    <div id="zuzena-mezua" class="mensaje">✅ ERANTZUN ZUZENA AUKERATU DUZU ✅</div>
+    <div id="okerra-mezua" class="mensaje">❌ ERANTZUN OKERRA AUKERATU DUZU ❌</div>
+  </div>
+
+  <div class="bottom-buttons">
+    <button class="return-button" onclick="window.location.href='mapa.html'">MAPARA ITZULI</button>
+    <div class="score-box">ZURE PUNTUAZIOA: <span id="score">0</span></div>
+    <a href="galderak3.html"><button class="hurrengoa-button">HURRENGOA</button></a>
+  </div>
+ <script>
+    
+    let score = localStorage.getItem("puntuazioa");
+    if (score === null) {
+      score = 0;
+    } else {
+      score = parseInt(score);
+    }
+
+    document.getElementById("score").textContent = score;
+
+    let answered = false;
+
+    function checkAnswer(button, correct) {
+      if (answered) return;
+      answered = true;
+
+      if (correct) {
+        score += 3;
+        button.style.boxShadow = "0 0 15px 5px limegreen";
+      } else {
+        score -= 2;
+        button.style.boxShadow = "0 0 15px 5px red";
+      }
+
+      
+      localStorage.setItem("puntuazioa", score);
+
+      document.getElementById("score").textContent = score;
+    }
+     </script>
+  <script>
+    function mostrarTexto(id) {
+      const mensajes = document.querySelectorAll('.mensaje');
+      mensajes.forEach(msg => msg.style.display = 'none');
+      const elemento = document.getElementById(id);
+      elemento.style.display = 'block';
+      setTimeout(() => { elemento.style.display = 'none'; }, 2500);
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+

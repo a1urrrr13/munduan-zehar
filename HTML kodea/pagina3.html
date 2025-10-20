@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mapa con botones</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mapa {
+            position: relative;
+            width: 90%;           
+            height: 90%;          
+            border: 5px solid #ADD8E6; /* borde azul clarito */
+            box-sizing: border-box;    
+        }
+
+        .mapa img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            display: block;
+        }
+
+        /* Botones sobre el mapa */
+        .nombre {
+            position: absolute;
+            font-size: 14px;
+            color: black;
+            font-weight: bold;
+            background-color: #f0f0f0; /* fondo claro */
+            border: 2px solid #000000; /* borde */
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nombre:hover {
+            background-color: #ADD8E6; 
+            color: white;
+        }
+
+        /* Posiciones iniciales de los botones */
+        #nombre1 { top: 25%; left: 60%; }
+        #nombre2 { top: 45%; left: 64%; }
+        #nombre3 { top: 54%; left: 62%; }
+        #nombre4 { top: 50%; left: 46%; }
+    </style>
+</head>
+<body>
+    <div class="mapa">
+        <img src="mapamundi.png" alt="Mapa del mundo">
+
+        <!-- Botones sobre el mapa -->
+        <button class="nombre" id="nombre1" onclick="window.location.href='palestina.html'">Palestina</button>
+        <button class="nombre" id="nombre2" onclick="window.location.href='yemen.html'">Yemen</button>
+        <button class="nombre" id="nombre3" onclick="window.location.href='somalia.html'">Somalia</button>
+        <button class="nombre" id="nombre4" onclick="window.location.href='sudan.html'">Sudan</button>
+    </div>
+</body>
+</html>

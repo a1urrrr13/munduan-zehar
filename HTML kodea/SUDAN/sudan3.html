@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="eu">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GJHren AZTARNA GLOBALA - Sudango Hezkuntza Sistema</title>
+
+  <style>
+    /* === ESTILO GENERAL === */
+    body {
+      background-color: #31138b;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: aliceblue;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 50px;
+      margin-top: -40px;
+      margin-bottom: 60px;
+      color: aliceblue;
+      max-width: 90%;
+    }
+
+    /* === OPCIONES DE RESPUESTA === */
+    .container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .option {
+      width: 280px;
+      padding: 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      font-size: 18px;
+      transition: background-color 0.3s, transform 0.2s;
+      color: white;
+    }
+
+    .option:hover {
+      transform: scale(1.05);
+    }
+
+    .red {
+      background-color: #e74c3c;
+    }
+
+    .red:hover {
+      background-color: #ff6b5a;
+    }
+
+    .yellow {
+      background-color: #f4d03f;
+      color: black;
+    }
+
+    .yellow:hover {
+      background-color: #ffe680;
+    }
+
+    .green {
+      background-color: #239b56;
+    }
+
+    .green:hover {
+      background-color: #2ecc71;
+    }
+
+    .cyan {
+      background-color: #76d7c4;
+      color: black;
+    }
+
+    .cyan:hover {
+      background-color: #a3e4d7;
+    }
+
+    /* === PUNTUACIÓN === */
+    .score {
+      margin-top: 40px;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 15px 30px;
+      border-radius: 25px;
+      font-weight: bold;
+      color: aliceblue;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: aliceblue;
+    }
+
+    /* === BOTONES INFERIORES === */
+    .bottom-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .button {
+      background-color: rgb(0, 13, 255);
+      color: aliceblue;
+      border: none;
+      padding: 20px 30px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 25px;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .button:hover {
+      background-color: rgb(0, 166, 255);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Zergatik uzten dute haur askok eskola goiz?</h1>
+
+  <div class="container">
+    <button class="option red" onclick="wrongAnswer()">Udalek bekak ordaintzen dizkietelako</button>
+    <button class="option yellow" onclick="wrongAnswer()">Oso eskolaldi motzak direlako</button>
+    <button class="option green" onclick="wrongAnswer()">Gehienak unibertsitatera sartzen direlako</button>
+    <button class="option cyan" onclick="correctAnswer(this)">Lan egin behar dutelako familiei laguntzeko</button>
+  </div>
+
+  <div class="score" id="scoreBox">ZURE PUNTUAZIOA: <span id="score">0</span></div>
+
+  <div id="message"></div>
+
+  <div class="bottom-buttons">
+    <button class="button" onclick="goToMain()">MAPARA IZTULI</button>
+    <button class="button" onclick="nextQuestion()">HURRENGOA</button>
+  </div>
+
+  <script>
+    let score = 0;
+    let answered = false;
+
+    window.onload = function () {
+      const savedScore = localStorage.getItem("score");
+      if (savedScore !== null) {
+        score = parseInt(savedScore);
+        document.getElementById("score").textContent = score;
+      }
+    };
+
+    function correctAnswer(button) {
+      if (answered) return;
+      answered = true;
+      document.getElementById("message").textContent = "✅ Erantzun zuzena!";
+      button.style.backgroundColor = "#27ae60";
+      score += 1;
+      localStorage.setItem("score", score);
+      document.getElementById("score").textContent = score;
+    }
+
+    function wrongAnswer() {
+      if (answered) return;
+      answered = true;
+      document.getElementById("message").textContent = "❌ Erantzun okerra!";
+    }
+
+    function nextQuestion() {
+      window.location.href = "sudan4.html";
+    }
+
+    function goToMain() {
+      localStorage.removeItem("score");
+      window.location.href = "sudan.html";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elkartasunaren Abentura - Somalia</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #566ca1;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .main {
+    width: 100%;
+    max-width: 950px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    padding-top: 40px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    max-width: 800px;
+    margin-top: 30px;    
+    margin-bottom: 40px;  
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  }
+
+  p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 850px;
+    margin-bottom: 35px;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    gap: 30px;             
+    margin: 0 auto 40px;     
+    flex-wrap: wrap;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 38px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: all 0.2s ease-in-out;
+  }
+
+  button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  }
+
+  /* Colores diferentes para cada respuesta */
+  .answer1 { background-color: #2ecc71; } /* Verde */
+  .answer2 { background-color: #f1c40f; } /* Amarillo */
+  .answer3 { background-color: #e74c3c; } /* Rojo */
+
+  .bottom-buttons {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+    pointer-events: none; 
+  }
+
+  .bottom-buttons > * { pointer-events: auto; } 
+
+  .return-button {
+    background-color: #27ae60;
+    font-size: 1.2rem;
+    padding: 16px 40px;
+    border-radius: 25px;
+  }
+
+  .hurrengoa-button {
+    background-color: #00bcd4;
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    font-size: 1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mensaje {
+    display: none;
+    font-size: 1.4rem;
+    margin-top: 20px;
+    font-weight: bold;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+  }
+
+  #zuzena-mezua { color: #00ff6a; }
+  #okerra-mezua { color: #ff4444; }
+
+  .score-box {
+    background-color: #dcdcdc;
+    color: black;
+    padding: 10px 22px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 1rem;
+  }
+
+  @media (max-width: 520px) {
+    h1 { font-size: 1.4rem; margin-bottom: 40px; }
+    p { font-size: 1rem; }
+    .buttons { gap: 15px; }
+    .buttons button { padding: 12px 28px; font-size: 1rem; }
+    .return-button { padding: 12px 28px; font-size: 0.9rem; }
+    .hurrengoa-button { width: 90px; height: 90px; font-size: 0.85rem; }
+    .bottom-buttons { padding: 0 25px; bottom: 25px; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="main" id="screen">
+    <h1>SOMALIA 🌍</h1>
+    <p>Somaliako komunitate batean zaude. Egoera zailei aurre egin beharko diezu elkartasunez eta errespetuz. Prest zaude laguntzeko erabakiak hartzeko?</p>
+    <div class="bottom-buttons">
+      <button class="return-button" onclick="goMap()">MAPARA ITZULI</button>
+      <div class="score-box">ZURE PUNTUAZIOA: <span id="score">6</span></div>
+      <button class="hurrengoa-button" onclick="startGame()">HASI JOLASA ▶️</button>
+    </div>
+  </div>
+
+<script>
+const questions = [
+  {
+    title: "LEHORTEA ESKUALDEAN",
+    text: "Itzal urria da. Zer egingo zenuke?",
+    options: [
+      {text: "💧 Ura partekatu auzokoekin"},
+      {text: "🚰 Laguntza humanitarioa eskatu"},
+      {text: "💦 Ez dut ezer egingo"}
+    ]
+  },
+  {
+    title: "JANARI ESKASIA",
+    text: "Herrian janari gutxi dago. Zer egiten duzu?",
+    options: [
+      {text: "🍚 Guztientzako otordu solidarioa prestatzen dut"},
+      {text: "🥖 Janaria gordeko dut niretzat"},
+      {text: "🍞 Janaria salduko dut"}
+    ]
+  },
+  {
+    title: "GAIXOTASUNA",
+    text: "Zure auzokoak gaixorik daude. Zer egingo duzu?",
+    options: [
+      {text: "🏥 Laguntza medikoa bilatzen laguntzen diet"},
+      {text: "😷 Urrundu egiten naiz"},
+      {text: "💬 Bestei esaten diet ez hurbiltzeko"}
+    ]
+  }
+];
+
+const optionValues = [2, 0, -2];
+let current = 0;
+let score = 6;
+let selectedOptions = {};
+let applied = {};
+const scoreEl = document.getElementById('score');
+const screen = document.getElementById('screen');
+
+function startGame(){
+  current = 1;
+  score = 6;
+  selectedOptions = {};
+  applied = {};
+  scoreEl.textContent = score;
+  showQuestion();
+}
+
+function showQuestion(){
+  if (current === 0){ showIntro(); return; }
+  const q = questions[current-1];
+  screen.innerHTML = `
+    <h1>${q.title}</h1>
+    <p>${q.text}</p>
+    <div class="buttons">
+      ${q.options.map((opt,i)=>`
+        <button class="answer${i+1}" onclick="selectOption(${i})">${opt.text}</button>`).join('')}
+    </div>
+    <div class="bottom-buttons">
+      <button class="return-button" onclick="prevQuestion()">⬅️ ATZERA</button>
+      <div class="score-box">ZURE PUNTUAZIOA: <span id="score">${score}</span></div>
+      <button class="hurrengoa-button" onclick="nextQuestion()">HURRENGOA ➡️</button>
+    </div>`;
+  restoreSelection();
+}
+
+function restoreSelection(){
+  const sel = selectedOptions[current];
+  if (sel!==undefined){
+    const btns = document.querySelectorAll('.buttons button');
+    btns[sel].style.transform='scale(1.06)';
+  }
+}
+
+function selectOption(i){
+  selectedOptions[current] = i;
+  const btns = document.querySelectorAll('.buttons button');
+  btns.forEach(b=>b.style.transform='scale(1)');
+  btns[i].style.transform='scale(1.06)';
+}
+
+function nextQuestion(){
+  const chosen = selectedOptions[current]!==undefined ? selectedOptions[current] : 1;
+  if(!applied[current]){
+    score += optionValues[chosen];
+    applied[current]=true;
+    scoreEl.textContent=score;
+  }
+  if(current<questions.length){ current++; showQuestion(); }
+  else showResult();
+}
+
+function prevQuestion(){
+  if(current<=1){ current=0; showIntro(); return; }
+  const prev= current-1;
+  if(applied[prev]){
+    const chosen = selectedOptions[prev]!==undefined?selectedOptions[prev]:1;
+    score -= optionValues[chosen];
+    applied[prev]=false;
+    scoreEl.textContent=score;
+  }
+  current--;
+  if(current===0) showIntro(); else showQuestion();
+}
+
+function showIntro(){
+  screen.innerHTML = `
+    <h1>SOMALIA 🌍</h1>
+    <p>Somaliako komunitate batean zaude. Egoera zailei aurre egin beharko diezu elkartasunez eta errespetuz. Prest zaude laguntzeko erabakiak hartzeko?</p>
+    <div class="bottom-buttons">
+      <button class="return-button" onclick="goMap()">MAPARA ITZULI</button>
+      <div class="score-box">ZURE PUNTUAZIOA: <span id="score">${score}</span></div>
+      <button class="hurrengoa-button" onclick="startGame()">HASI JOLASA ▶️</button>
+    </div>`;
+}
+
+function showResult(){
+  for(let i=1;i<=questions.length;i++){
+    if(!applied[i]){
+      const chosen= selectedOptions[i]!==undefined?selectedOptions[i]:1;
+      score+=optionValues[chosen];
+      applied[i]=true;
+    }
+  }
+  scoreEl.textContent=score;
+  let msg='', emoji='';
+  if(score>=10){emoji='🌟'; msg='Oso ondo! Erabaki zuzenak hartu dituzu.';}
+  else if(score>=5){emoji='🙂'; msg='Ondo moldatu zara, baina hobetzeko aukera dago.';}
+  else {emoji='😔'; msg='Zaila izan da. Hausnartu zure erabakiez eta saiatu berriro.';}
+  screen.innerHTML=`
+    <h1>🎉 Bukatu duzu Somalia jolasa!</h1>
+    <p>Zure puntuazioa: <strong>${score}</strong> ficha</p>
+    <div class="mensaje" style="display:block;">${emoji} ${msg}</div>
+    <div class="bottom-buttons">
+      <button class="return-button" onclick="goMap()">MAPARA ITZULI</button>
+      <div class="score-box">ZURE PUNTUAZIOA: <span id="score">${score}</span></div>
+      <button class="hurrengoa-button" onclick="retry()">BERRIRO SAIATU 🔁</button>
+    </div>`;
+}
+
+function retry(){
+  score=6; current=1; selectedOptions={}; applied={}; scoreEl.textContent=score; showQuestion();
+}
+
+function goMap(){ window.location.href="pagina3.html"; }
+scoreEl.textContent=score;
+</script>
+</body>
+</html>

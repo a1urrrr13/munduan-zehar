@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yemen - Galdera</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #566ca1;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h2 {
+      font-size: 36px;
+      text-align: center;
+      margin: 40px 20px;
+    }
+
+    .pregunta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .option {
+      width: 150px;
+      height: 80px;
+      font-size: 28px;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .option:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    .red { background-color: #ff4c4c; color: black; }
+    .yellow { background-color: #ffeb6b; color: black; }
+    .green { background-color: #008f4c; color: white; }
+    .cyan { background-color: #7ee7f5; color: black; }
+
+    .bottom {
+      margin: 40px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      background-color: #dcdcdc;
+      color: black;
+      padding: 15px 30px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .button {
+      padding: 20px 40px;
+      border-radius: 25px;
+      border: none;
+      font-weight: bold;
+      font-size: 20px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .button:hover {
+      transform: scale(1.05);
+    }
+
+    .mapa { background-color: #28a745; color: white; }
+    .mapa:hover { background-color: #218838; }
+    .hurrengoa { background-color: #4ea3e6; color: white; }
+    .hurrengoa:hover { background-color: #2d85c7; }
+  </style>
+</head>
+<body>
+
+  <!-- ÚNICA PREGUNTA -->
+  <div id="pregunta1" class="pregunta">
+    <h2>Zenbat aldiz uste duzu jaten duela Yemengo familia normal batek egunean?</h2>
+
+    <div class="options">
+      <button class="option red" onclick="checkAnswer(this, false)">2</button>
+      <button class="option green" onclick="checkAnswer(this, false)">1-2</button>
+      <button class="option yellow" onclick="checkAnswer(this, true)">1-0</button>
+      <button class="option cyan" onclick="checkAnswer(this, false)">3</button>
+    </div>
+  </div>
+
+    <!--ZONA INFERIOR-->
+  <div class="bottom">
+    <div class="score-box">ZURE PUNTUAZIOA: <span id="score">0</span></div>
+    <button class="button mapa" onclick="mapara()">MAPARA IZTULI</button>
+    <button class="button hurrengoa" onclick="hurrengoa()">HURRENGOA</button>
+  </div>
+
+  <script>
+    let score = 0;
+    let answered = false;
+
+    function checkAnswer(button, correct) {
+      if (answered) return; 
+      answered = true;
+
+      if (correct) {
+        score += 3;
+        button.style.boxShadow = "0 0 15px 5px limegreen";
+      } else {
+        score -= 2;
+        button.style.boxShadow = "0 0 15px 5px red";
+      }
+
+      document.getElementById("score").textContent = score;
+    }
+
+    function hurrengoa() {
+      
+      window.location.href = "yemen_bukaera.html";
+    }
+
+    function mapara() {
+      alert("Itzultzen mapa nagusira...");
+    }
+  </script>
+
+</body>
+</html>

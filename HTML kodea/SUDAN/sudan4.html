@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="eu">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GJHren AZTARNA GLOBALA - Nola Lagundu Dezakezu</title>
+
+  <style>
+    /* === ESTILO GENERAL === */
+    body {
+      background-color: #31138b;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: aliceblue;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 50px;
+      margin-top: 40px;
+      margin-bottom: 40px;
+      color: aliceblue;
+    }
+
+    /* === CONTENIDO PRINCIPAL === */
+    .content {
+      border: 2px solid #6f4bd8;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 900px;
+      background-color: rgba(255, 255, 255, 0.08);
+      text-align: left;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      line-height: 1.8em;
+      font-size: 20px;
+    }
+
+    ul li {
+      margin-bottom: 12px;
+    }
+
+    ul li::before {
+      content: "• ";
+      color: #00aaff;
+      font-weight: bold;
+    }
+
+    /* === BOTÓN Y ENLACE === */
+    .button-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+    }
+
+    .button {
+      background-color: rgb(0, 13, 255);
+      color: aliceblue;
+      border: none;
+      padding: 20px 40px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 25px;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .button:hover {
+      background-color: rgb(0, 166, 255);
+      transform: scale(1.05);
+    }
+
+    a.ong {
+      display: block;
+      color: #a8c8ff;
+      text-decoration: underline;
+      font-weight: bold;
+      margin-top: 30px;
+      font-size: 22px;
+      transition: color 0.3s;
+    }
+
+    a.ong:hover {
+      color: #ffffff;
+    }
+
+    /* === PUNTUACIÓN === */
+    .score-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: aliceblue;
+      display: inline-block;
+      padding: 15px 30px;
+      border-radius: 25px;
+      margin-top: 40px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>NOLA LAGUNDU DEZAKEZU</h1>
+
+  <div class="content">
+    <ul>
+      <li>📚 <strong>Eskolak berreraikitzea:</strong> gatazken edo hondamendien ondorioz suntsitutako eraikinak konpontzea.</li>
+      <li>🧑‍🏫 <strong>Irakasleen prestakuntza:</strong> irakasleei formakuntza eta baliabide pedagogikoak eskaintzea.</li>
+      <li>🎒 <strong>Material didaktikoak:</strong> liburuak, koadernoak eta ikasteko beharrezko tresnak banatzea.</li>
+      <li>🍲 <strong>Elikadura programa:</strong> haurrek eskolan otorduak jasotzea, ikasteko motibazioa eta osasuna bermatuz.</li>
+      <li>💸 <strong>Bekak eta laguntzak:</strong> familiei laguntza ekonomikoa ematea, umeek eskolatik atera behar ez izateko.</li>
+      <li>🌍 <strong>Nazioarteko lankidetza:</strong> gobernuak eta GKE-ak batera aritzea hezkuntza sistema indartzeko.</li>
+    </ul>
+  </div>
+
+  <a href="https://eacnur.org/es/emergencia-en-sudan" target="_blank" class="ong">🌐 Lagundu hemen: ACNUR ONG</a>
+
+  <div class="button-container">
+    <button class="button" onclick="goToMain()">MAPARA IZTULI</button>
+  </div>
+
+  <div class="score-box">ZURE PUNTUAZIOA: <span id="score">0</span></div>
+
+  <script>
+    // Mantener puntuazioa
+    window.onload = function () {
+      const savedScore = localStorage.getItem("score");
+      if (savedScore !== null) {
+        document.getElementById("score").textContent = savedScore;
+      }
+    };
+
+    // Itzuli mapara
+    function goToMain() {
+      localStorage.removeItem("score");
+      window.location.href = "sudan.html";
+    }
+  </script>
+
+</body>
+</html>

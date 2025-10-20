@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8">
+  <title>Zelan Lagundu Dezakezu</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #2a5394; 
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 100vh;
+    }
+
+    h1 {
+      font-size: 60px;
+      font-weight: bold;
+      margin-bottom: 40px;
+    }
+
+    p {
+      font-size: 22px;
+      max-width: 900px;
+      line-height: 1.6;
+    }
+
+    .ong-link {
+      color: white;
+      font-weight: bold;
+      font-size: 28px;
+      text-decoration: underline;
+      margin-top: 40px;
+      display: block;
+    }
+
+    .boton-volver {
+      background-color: #00a43c;
+      color: black;
+      border: none;
+      padding: 20px 50px;
+      font-size: 28px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+      margin-top: 60px;
+    }
+
+    .boton-volver:hover {
+      background-color: #008c33;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>ZELAN LAGUNDU DEZAKEZU</h1>
+
+  <p>
+    Yemengo kasua oso gutxi entzun izan da telebistan, jende oso gutxi da jabe zer gertatzen ari den Yemen-en. 
+    Beraz, bertako irudiak gehiago ateratzen lagundu dezakegu, jendeak gero eta donazio gehiago egitea hauei laguntzeko, 
+    edo talde inplikatu bat sortzea (ONG) hauei laguntza eskaintzen diona.
+  </p>
+
+  <a href="https://mundukide.org/eu" target="_blank" class="ong-link">ONG</a>
+
+  <button class="boton-volver" onclick="volverAlMapa()">MAPARA ITZULI</button>
+
+  <script>
+    function volverAlMapa() {
+      window.location.href = "yemen_mapa.html";
+    }
+  </script>
+
+</body>
+</html>

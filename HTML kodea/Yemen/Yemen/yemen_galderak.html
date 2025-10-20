@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yemen - Galdera 2</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #566ca1;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h2 {
+      font-size: 32px;
+      text-align: center;
+      margin: 60px 20px 40px;
+      line-height: 1.4;
+    }
+
+    .options {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      margin-top: 20px;
+    }
+
+    .option {
+      width: 220px;
+      height: 100px;
+      font-size: 32px;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      color: white;
+    }
+
+    .option:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255,255,255,0.4);
+    }
+
+    .red { background-color: #d63b3b; }
+    .green { background-color: #28a745; }
+
+    .bottom {
+      margin-top: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      background-color: #dcdcdc;
+      color: black;
+      padding: 15px 30px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .button {
+      padding: 20px 40px;
+      border-radius: 25px;
+      border: none;
+      font-weight: bold;
+      font-size: 20px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .button:hover {
+      transform: scale(1.05);
+    }
+
+    .mapa { background-color: #28a745; color: white; }
+    .mapa:hover { background-color: #218838; }
+
+    .hurrengoa { background-color: #4ea3e6; color: white; }
+    .hurrengoa:hover { background-color: #2d85c7; }
+  </style>
+</head>
+<body>
+
+  <h2>Uste duzu Yemen 1.5 miloi haur baino gehiago edo gutxiago dagoela desnutrizio larrian?</h2>
+
+  <div class="options">
+    <button class="option red" onclick="checkAnswer(this, false)">GUTXIAGO</button>
+    <button class="option green" onclick="checkAnswer(this, true)">GEHIAGO</button>
+  </div>
+
+  <div class="bottom">
+    <div class="score-box">ZURE PUNTUAZIOA: <span id="score">0</span></div>
+    <button class="button mapa" onclick="mapara()">MAPARA IZTULI</button>
+    <button class="button hurrengoa" onclick="hurrengoa()">HURRENGOA</button>
+  </div>
+
+  <script>
+    // Cargar puntuación previa (si existe)
+    let score = localStorage.getItem("puntuazioa");
+    if (score === null) {
+      score = 0;
+    } else {
+      score = parseInt(score);
+    }
+
+    document.getElementById("score").textContent = score;
+
+    let answered = false;
+
+    function checkAnswer(button, correct) {
+      if (answered) return;
+      answered = true;
+
+      if (correct) {
+        score += 3;
+        button.style.boxShadow = "0 0 15px 5px limegreen";
+      } else {
+        score -= 2;
+        button.style.boxShadow = "0 0 15px 5px red";
+      }
+
+      // Guardar puntuación actualizada
+      localStorage.setItem("puntuazioa", score);
+
+      document.getElementById("score").textContent = score;
+    }
+
+    function mapara() {
+      alert("Itzultzen mapa nagusira...");
+    }
+
+    function hurrengoa() {
+      
+      window.location.href = "yemen_2.html";
+    }
+  </script>
+
+</body>
+</html>
+

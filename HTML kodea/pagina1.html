@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Página 1</title>
+    <style>
+        body {
+            background-color: #31138b;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            color: white;
+            min-height: 100vh; /* altura completa */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* título+texto arriba, botones abajo */
+        }
+
+        h1 {
+            font-size: 60px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 22px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .botones-abajo {
+            display: flex;
+            justify-content: space-between; /* uno a la izquierda, otro a la derecha */
+            padding: 20px;
+            margin-bottom: 50px;
+        }
+
+        .botones-abajo a button {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 30px; /* más redondo */
+            transition: all 0.3s;
+        }
+
+        .botones-abajo a button:hover {
+            background-color: white;
+            color: #31138b; 
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>ZER DA GJH BAT?</h1>
+        <p>
+            - Garapen Jasangarrirako Helburuak (GJH) Nazio Batuen Erakundeak 2015ean onartu zituen, 2030 Agendaren barruan.<br>
+            - Guztira 17 helburu eta 169 xede dira, mundu bidezkoago, iraunkorrago eta inklusiboago bat lortzeko.<br>
+            - Helburu nagusiak hauek dira:<br>
+            - Pobrezia eta gosea desagerraraztea<br>
+            - Osasuna eta hezkuntza unibertsala sustatzea<br>
+            - Genero-berdintasuna eta gizarte-justizia indartzea<br>
+        </p>
+    </div>
+
+    <!-- Botones abajo -->
+    <div class="botones-abajo">
+        <a href="main1.html"><button>ITZULI</button></a>
+        <a href="pagina2.html"><button>HURRENGOA</button></a>
+    </div>
+</body>
+</html>
